@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Severe Weather History — Look Up Your County</title>
+    <meta name="description" content="Search 5.4 million severe weather events since 1950. Tornadoes, floods, hurricanes, hail, winter storms — by county, state, or near any address.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Severe Weather History</h1>
+        <p class="subtitle">Look up tornadoes, floods, hurricanes, and storms in any US county since 1950</p>
+    </header>
+
+    <main>
+        <div class="search-container">
+            <div class="search-tabs">
+                <button class="tab active" data-tab="county">County Name</button>
+                <button class="tab" data-tab="state">Browse by State</button>
+                <button class="tab" data-tab="nearby">Near an Address</button>
+            </div>
+            <div id="county-search" class="search-panel active">
+                <input type="text" id="search-input" placeholder="Search county name (e.g., Harris, Miami-Dade, Cook)..." autocomplete="off" autofocus>
+            </div>
+            <div id="state-search" class="search-panel">
+                <select id="state-select">
+                    <option value="">Select a state...</option>
+                </select>
+            </div>
+            <div id="nearby-search" class="search-panel">
+                <div class="nearby-row">
+                    <input type="text" id="addr-input" placeholder="Enter an address or ZIP code..." autocomplete="off">
+                    <select id="radius-select" class="radius-select">
+                        <option value="5">5 mi</option>
+                        <option value="10" selected>10 mi</option>
+                        <option value="25">25 mi</option>
+                        <option value="50">50 mi</option>
+                    </select>
+                    <button id="nearby-btn" class="nearby-btn">Search</button>
+                </div>
+                <div id="nearby-status" class="nearby-status"></div>
+            </div>
+            <div id="search-status" class="search-status"></div>
+        </div>
+
+        <div id="results" class="results"></div>
+
+        <div id="detail" class="detail hidden">
+            <button id="back-btn" class="back-btn">&larr; Back to results</button>
+            <div id="detail-content"></div>
+        </div>
+
+        <div id="intro" class="intro">
+            <div class="intro-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-events">—</div>
+                    <div class="stat-label">Severe Weather Events</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-counties">—</div>
+                    <div class="stat-label">Counties Indexed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="stat-years">—</div>
+                    <div class="stat-label">Years of Data</div>
+                </div>
+            </div>
+            <div class="trend-chart" id="trend-chart"></div>
+            <div class="intro-text">
+                <h2>What is this?</h2>
+                <p>Every severe weather event recorded by NOAA's Storm Events Database since 1950 —
+                   searchable by county name, state, or near any US address. Tornadoes, floods,
+                   hurricanes, hail, winter storms, heat waves, and more.</p>
+
+                <h2>What can I find?</h2>
+                <ul>
+                    <li><strong>Event history</strong> — every type of severe weather a county has experienced</li>
+                    <li><strong>Casualties and damage</strong> — injuries, deaths, property damage, crop damage</li>
+                    <li><strong>Trends over time</strong> — yearly and monthly patterns since 1950</li>
+                    <li><strong>Deadliest and costliest events</strong> — the worst storms in county history</li>
+                    <li><strong>Near your address</strong> — what's happened within 5–50 miles</li>
+                </ul>
+
+                <h2>Why this matters</h2>
+                <p>FEMA disaster declarations tell you what got official recognition. This data
+                   tells you what <em>actually happened</em> — every tornado touchdown, every flash
+                   flood, every heat wave death. If you're buying property, evaluating climate risk,
+                   or just curious about your area's weather history, this data has been publicly
+                   available since 1950 — now it's searchable.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Data: <a href="https://www.ncei.noaa.gov/pub/data/swdi/stormevents/csvfiles/" target="_blank" rel="noopener">NOAA Storm Events Database</a> (1950–2026). This is not a weather forecast or alert tool.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
